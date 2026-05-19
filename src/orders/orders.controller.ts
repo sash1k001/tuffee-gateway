@@ -46,7 +46,7 @@ export class OrdersController {
     async cancelOrder(@Param('id', ParseIntPipe) id: number) {
         try {
             return await firstValueFrom(
-                this.ordersClient.send({ cmd: 'order.cancel' }, { orderId: id }),
+                this.ordersClient.send({ cmd: 'orders.cancel' }, { orderId: id }),
             );
         } catch (error) {
             throw new HttpException(error.message, error.status || 500);
